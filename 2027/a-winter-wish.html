@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027 — A little wish for you</title>
+<style>
+:root{--forest:#142b25;--pine:#55715b;--sage:#a9bba7;--paper:#eee9dc;--gold:#d0b477}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--paper);background:radial-gradient(ellipse at 50% 35%,#345443 0,transparent 48%),linear-gradient(145deg,#10251f,#142b25 60%,#0d211c);font-family:Georgia,serif}
+main{width:min(940px,100%);margin:auto;padding:30px 22px 48px;text-align:center}
+.top{display:flex;justify-content:space-between;color:#d8c9a8;font:600 10px system-ui;letter-spacing:.2em}
+.star{color:var(--gold);font-size:20px}
+h1{font-size:clamp(38px,7vw,68px);font-weight:400;font-style:italic;line-height:1.02;margin:45px 0 12px}
+.sub{font:12px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+.scene{height:390px;position:relative;width:min(570px,100%);margin:22px auto 0}
+.globe{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(420px,84vw);height:350px;border-radius:50% 50% 46% 46%;overflow:hidden;border:2px solid #e8f0e6a8;background:linear-gradient(#8fa99f 0%,#a9bcb1 48%,#e5e9dc 100%);box-shadow:inset 18px 8px 35px #ffffff48,inset -22px -12px 45px #142b2540,0 24px 55px #0005;cursor:pointer}
+.globe:before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(112deg,#ffffff55,transparent 26% 70%,#ffffff12)}
+.skyglow{position:absolute;inset:0;background:radial-gradient(circle at 70% 24%,#f4e9c7aa,transparent 12%),linear-gradient(180deg,#91aaa2 0%,#b6c6ba 62%,#e8eadf 100%)}
+.moon{position:absolute;z-index:1;right:82px;top:55px;width:34px;height:34px;border-radius:50%;background:#f6edcf;box-shadow:0 0 26px 9px #fff1c455}
+.starfield{position:absolute;inset:0;z-index:1;opacity:.65;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#f7e8c4 1px,transparent 1.6px);background-size:59px 53px,91px 87px;background-position:13px 17px,38px 29px}
+.distant{position:absolute;z-index:2;bottom:75px;left:-5%;width:110%;height:145px;background:#9eafa3;clip-path:polygon(0 70%,15% 36%,27% 62%,43% 16%,57% 54%,73% 27%,88% 57%,100% 35%,100% 100%,0 100%);opacity:.8}
+.snowfield{position:absolute;z-index:4;bottom:-25px;left:-8%;width:116%;height:150px;background:linear-gradient(170deg,#f3f3e9,#dce6dc 70%);border-radius:50% 50% 0 0;box-shadow:0 -8px 20px #fff8}
+.tree{position:absolute;z-index:3;bottom:77px;width:72px;height:150px;filter:drop-shadow(3px 4px 2px #314b3c33)}
+.tree:before,.tree:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w,35px) solid transparent;border-right:var(--w,35px) solid transparent;border-bottom:var(--h,80px) solid var(--c,#315442)}
+.tree:before{top:0;--w:25px;--h:70px;--c:#496b55}
+.tree:after{top:39px;--w:37px;--h:90px;--c:#294b3a}
+.tree i{position:absolute;z-index:2;left:50%;top:110px;width:8px;height:40px;transform:translateX(-50%);background:#604d3a}
+.t1{left:12px;transform:scale(.95);bottom:76px}.t2{right:13px;transform:scale(1.05);bottom:76px}.t3{left:74px;transform:scale(.65);bottom:74px}.t4{right:72px;transform:scale(.7);bottom:73px}
+.cabin{position:absolute;z-index:5;left:50%;bottom:82px;transform:translateX(-50%);width:145px;height:118px;filter:drop-shadow(0 7px 5px #52655855)}
+.cabin .wall{position:absolute;left:23px;top:43px;width:100px;height:68px;background:linear-gradient(90deg,#765d45,#987a59 55%,#6e563f);border:2px solid #604b39}
+.cabin .roof{position:absolute;z-index:2;left:7px;top:0;width:132px;height:72px;background:linear-gradient(115deg,#596253 0 48%,#414b40 49% 100%);clip-path:polygon(50% 0,100% 65%,96% 72%,50% 23%,4% 72%,0 65%)}
+.cabin .roof:after{content:"";position:absolute;inset:0;background:#edf0e6;clip-path:polygon(50% 0,100% 65%,96% 72%,50% 23%,4% 72%,0 65%,50% 8%,97% 68%,50% 17%,3% 68%)}
+.cabin .chimney{position:absolute;z-index:1;right:28px;top:3px;width:13px;height:39px;background:#685440;border-top:7px solid #e7eee4}
+.win{position:absolute;z-index:3;top:13px;width:21px;height:25px;background:linear-gradient(135deg,#ffe7aa,#e9bd6f);border:4px solid #594737;box-shadow:0 0 15px 4px #f5d99a88}
+.win:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#8b6c49;transform:translateX(-50%)}
+.win.a{left:12px}.win.b{right:12px}.door{position:absolute;z-index:3;bottom:0;left:38px;width:24px;height:43px;background:linear-gradient(90deg,#4e493b,#66533e);border:2px solid #5b4938}
+.path{position:absolute;z-index:4;bottom:0;left:50%;transform:translateX(-50%);width:55px;height:64px;background:linear-gradient(180deg,#e8ece3,#cdd9cf);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:.95}
+.snowcap{position:absolute;z-index:4;top:39px;left:16px;width:113px;height:10px;border-radius:50%;background:#f2f3e9;transform:rotate(-2deg)}
+.flake{position:absolute;z-index:7;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;animation:fall var(--dur) linear infinite;animation-delay:var(--delay);left:var(--x);opacity:.9}
+@keyframes fall{0%{transform:translate(0,-10px);opacity:0}12%{opacity:.9}85%{opacity:.8}100%{transform:translate(var(--drift),365px);opacity:0}}
+.globe.snowing{box-shadow:inset 18px 8px 35px #ffffff48,inset -22px -12px 45px #142b2540,0 24px 55px #0005,0 0 34px #e9f5ee44}
+.hint{font:11px system-ui;color:#b9c9b8;margin:0}
+.letter{width:min(590px,100%);margin:24px auto 0;padding:34px 38px 30px;text-align:left;color:#35463a;background:radial-gradient(ellipse at 10% 0%,#fff9e9,#eee6d4 65%,#e5dcc7);border:1px solid #d8cdb6;box-shadow:0 18px 45px #0003;position:relative}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #c8bda5;pointer-events:none}
+.letter-label{font:10px system-ui;letter-spacing:.2em;text-transform:uppercase;color:#7b876e;text-align:center;margin-bottom:22px}
+.letter p{font-size:17px;line-height:1.75;margin:0 0 13px}
+.letter .signoff{margin-top:18px;font-style:italic}
+.signature{font-size:27px;font-style:italic;color:#365440;margin-top:3px}
+.seal{position:absolute;right:28px;bottom:25px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#71866a,#294a37 72%);box-shadow:0 2px 4px #0002;display:grid;place-items:center;color:#d9d2b9;font-size:13px}
+footer{margin:30px auto 0;color:var(--sage);font:10px system-ui;letter-spacing:.1em}
+@media(max-width:520px){main{padding:24px 15px 38px}.scene{height:350px}.globe{height:315px}.letter{padding:30px 25px}.letter p{font-size:15px}.seal{right:20px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none;opacity:.55}}
+</style>
+</head>
+<body><main>
+<div class="top"><span>A WINTER WISH</span><span class="star">✧</span></div>
+<h1>Happy New Year<br>2027</h1>
+<p class="sub">May the year ahead be kind to you</p>
+<section class="scene" aria-label="A snow globe holding a peaceful winter woodland and a warmly lit cottage">
+<div class="globe" id="globe" title="Click for a little flurry">
+<div class="skyglow"></div><div class="starfield"></div><div class="moon"></div><div class="distant"></div>
+<div class="tree t1"><i></i></div><div class="tree t2"><i></i></div><div class="tree t3"><i></i></div><div class="tree t4"><i></i></div>
+<div class="snowfield"></div>
+<div class="path"></div>
+<div class="cabin"><div class="chimney"></div><div class="roof"></div><div class="wall"><span class="win a"></span><span class="win b"></span><span class="door"></span></div><div class="snowcap"></div></div>
+</div></section>
+<p class="hint">A quiet little wish, sealed in winter.</p>
+<section class="letter" aria-label="A personal New Year letter">
+<div class="letter-label">A letter for the new year</div>
+<p>Dear whoever finds this,</p>
+<p>May the coming year bring you closer to the things that make you feel alive.</p>
+<p>May you find beauty in little things, courage in uncertain moments, and peace in places you call your own.</p>
+<p>And may you never forget that there is still so much waiting to bloom.</p>
+<p class="signoff">With warmth,</p>
+<div class="signature">Niloofar</div>
+<div class="seal">✧</div>
+</section>
+<footer>Made with warmth and a little imagination · 2027</footer>
+</main>
+<script>
+const globe=document.getElementById('globe');
+function snowfall(count=42){globe.querySelectorAll('.flake').forEach(x=>x.remove());for(let i=0;i<count;i++){const f=document.createElement('span');f.className='flake';f.style.setProperty('--x',(Math.random()*94+3)+'%');f.style.setProperty('--dur',(3.5+Math.random()*5)+'s');f.style.setProperty('--delay',(-Math.random()*8)+'s');f.style.setProperty('--drift',(Math.random()*65-32)+'px');const s=2+Math.random()*4;f.style.width=f.style.height=s+'px';globe.appendChild(f)}}
+snowfall(34);
+globe.addEventListener('click',()=>{snowfall(68);globe.classList.add('snowing');setTimeout(()=>globe.classList.remove('snowing'),2200);});
+</script>
+</body></html>
